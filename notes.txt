@@ -1,0 +1,36 @@
+[PRE-PROCESSING]
+Audio Preprocessing for Multi-Dataset Classification:
+When handling audio from multiple datasets, variability in sampling rates, channel counts, recording conditions, and clip lengths can hinder neural network training. To ensure consistency and maximize model performance, the following preprocessing steps are applied:
+
+1. Load, Resample, and Mono Conversion:
+All audio files are loaded and resampled to a fixed sampling rate (e.g., 22.05 kHz) while converting them to mono.
+Purpose: Unifies temporal resolution and ensures consistent channel count.
+Implementation: librosa.load(..., sr=SR) applies anti-aliasing during resampling.
+Impact: Preserves spectral content and produces uniform tensor shapes suitable for neural network input.
+
+2. DC-Offset Removal:
+The waveform mean is subtracted to center the audio signal around zero.
+Purpose: Removes low-frequency bias.
+Impact: Stabilizes energy- and frequency-based features, ensuring consistent spectral analysis across datasets.
+
+3. Amplitude Normalization (Peak):
+Each clip is normalized so its peak amplitude is 1.
+Purpose: Prevents the model from exploiting absolute loudness as a shortcut.
+Impact: Maintains relative dynamics within the clip, improving generalization across recordings with varying volumes.
+
+4. Fixed Duration (Truncate or Repeat-Pad):
+Audio clips are adjusted to a uniform duration (e.g., 4.0 seconds). Longer clips are truncated, while shorter clips are repeat-padded.
+Purpose: Produces fixed-shape tensors for batch processing.
+Impact: Simplifies neural network training and avoids artifacts from zero-padding.
+
+5. Clipping Guard
+After all transformations, audio amplitudes are constrained to the [-1.0, 1.0] range.
+Purpose: Prevents waveform distortion.
+Impact: Ensures numerical stability and preserves waveform fidelity for feature extraction.
+
+Rationale for Fixed Preprocessing:
+Consistent preprocessing across datasets addresses key challenges:
+Shape Consistency: Ensures all input tensors have uniform dimensions for batch training.
+Feature Reliability: Removes dataset-specific artifacts such as varying loudness or DC-offsets.
+Model Generalization: Prevents models from exploiting irrelevant cues, focusing on meaningful audio patterns.
+Reproducibility: Facilitates comparisons between experiments and datasets by standardizing feature extraction.

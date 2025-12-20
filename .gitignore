@@ -1,0 +1,5 @@
+data_for_deepfool/
+loudnessfeatures/
+urbansound_dataset/
+*.pth
+notex.txt

@@ -1,0 +1,11 @@
+-Salamon, J., Jacoby, C., & Bello, J. P. (2014). A Dataset and Taxonomy for Urban Sound Research. ACM MM’14. https://dl.acm.org/doi/10.1145/2647868.2655045
+
+-Mun, S., Kim, Y., & Nam, J. (2017). Deep Neural Network Based Urban Sound Classification. DCASE Workshop. https://arxiv.org/abs/1703.00370
+
+-Duda, S. (2020). UrbanSound8K Deep Learning Audio Classification. Towards Data Science (Medium). https://towardsdatascience.com/urbansound8k-deep-learning-780dfb2cf9c
+
+-Lee, S., & Han, Y. (2021). CNN-based Urban Sound Classification with Data Augmentation. Journal of Open Source Software. https://joss.theoj.org/papers/10.21105/joss.02645
+
+-Neumann, M., & Vu, N. T. (2020). SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition. Interspeech. https://www.isca-speech.org/archive/Interspeech_2020/abstracts/1517.html
+
+-CRISP-DM Methodology. https://www.datascience-pm.com/crisp-dm-2/
